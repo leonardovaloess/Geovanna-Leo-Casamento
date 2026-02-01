@@ -378,20 +378,98 @@ function StorySection() {
   );
 }
 
+// Venue Gallery Component - Mobile Carousel
+function VenueGalleryMobile() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const images = [
+    { src: '/images/foto_espaco_1.jpeg', alt: 'Fachada do Espaço Carbelle' },
+    { src: '/images/foto_espaco_2.jpeg', alt: 'Jardim do Espaço Carbelle' },
+  ];
+
+  const goToPrevious = () => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const goToNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+
+  return (
+    <div className="relative w-full">
+      <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
+        {images.map((image, index) => (
+          <motion.div
+            key={index}
+            initial={false}
+            animate={{ opacity: index === currentIndex ? 1 : 0 }}
+            transition={{ duration: 0.5 }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              className="object-cover"
+              priority={index === 0}
+            />
+          </motion.div>
+        ))}
+
+        {/* Navigation Arrows */}
+        <button
+          onClick={goToPrevious}
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white active:bg-black/50"
+          aria-label="Foto anterior"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <button
+          onClick={goToNext}
+          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/30 backdrop-blur-sm flex items-center justify-center text-white active:bg-black/50"
+          aria-label="Proxima foto"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        {/* Dots inside image */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
+          {images.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                index === currentIndex ? 'w-6 bg-[#c9a959]' : 'w-2 bg-white/60'
+              }`}
+              aria-label={`Ir para foto ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Location Section
 function LocationSection() {
   return (
     <section id="local" className="section-padding bg-[#1a1a1a] text-white">
-      <div className="w-full flex flex-col items-center">
+      <div className="w-full max-w-6xl mx-auto px-6">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
+          className="text-center mb-12 md:mb-16"
         >
           <p className="text-sm tracking-[0.3em] uppercase text-[#c9a959] mb-4">
-            Cerimônia & Recepção
+            Cerimonia & Recepcao
           </p>
           <h2 className="font-display text-section-title mb-4">
             Local do Evento
@@ -403,41 +481,131 @@ function LocationSection() {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="location-card p-10 md:p-12 text-center w-full max-w-xl mx-6"
-        >
-          <h3 className="font-display text-3xl md:text-4xl text-[#c9a959] mb-4">
-            Espaço Carbelle
-          </h3>
-          <p className="text-white/80 text-lg mb-8">
-            São José dos Pinhais, Paraná
-          </p>
-
-          <a
-            href="https://www.google.com/maps/search/Espaço+Carbelle+São+José+dos+Pinhais"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline-gold border-white/30 text-white hover:bg-white hover:text-[#1a1a1a] hover:border-white"
+        {/* Desktop Layout - Gallery + Info side by side */}
+        <div className="hidden md:grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+          {/* Photos Gallery - First */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="grid grid-cols-2 gap-4"
           >
-            Ver no Mapa
-          </a>
+            <div className="relative aspect-[3/4] rounded-xl overflow-hidden group">
+              <Image
+                src="/images/foto_espaco_1.jpeg"
+                alt="Fachada do Espaco Carbelle"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+            </div>
+            <div className="relative aspect-[3/4] rounded-xl overflow-hidden group mt-8">
+              <Image
+                src="/images/foto_espaco_2.jpeg"
+                alt="Jardim do Espaco Carbelle"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+            </div>
+          </motion.div>
 
-          <div className="mt-10 pt-8 border-t border-white/10">
-            <p className="text-sm text-white/60 tracking-wider uppercase mb-3">
-              Data do Evento
+          {/* Info Card - Second */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-center md:text-left"
+          >
+            <h3 className="font-display text-4xl lg:text-5xl text-[#c9a959] mb-4">
+              Espaco Carbelle
+            </h3>
+            <p className="text-white/70 text-lg mb-6">
+              Sao Jose dos Pinhais, Parana
             </p>
-            <p className="font-display text-2xl text-white mb-2">
-              18 de Julho de 2026
+
+            <div className="w-16 h-px bg-[#c9a959]/50 mb-6 mx-auto md:mx-0" />
+
+            <div className="mb-8">
+              <p className="text-sm text-white/50 tracking-wider uppercase mb-2">
+                Data do Evento
+              </p>
+              <p className="font-display text-2xl text-white">
+                18 de Julho de 2026
+              </p>
+              <p className="text-white/60 mt-1">
+                Sabado
+              </p>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/Espaço+Carbelle+São+José+dos+Pinhais"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-[#c9a959] text-[#c9a959] rounded-full hover:bg-[#c9a959] hover:text-[#1a1a1a] transition-all duration-300"
+            >
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Ver no Mapa
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Mobile Layout */}
+        <div className="md:hidden">
+          {/* Info Card - First */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-center mb-10"
+          >
+            <h3 className="font-display text-3xl text-[#c9a959] mb-3">
+              Espaco Carbelle
+            </h3>
+            <p className="text-white/70 mb-6">
+              Sao Jose dos Pinhais, Parana
             </p>
-            <p className="text-white/60">
-              Sábado
-            </p>
-          </div>
-        </motion.div>
+
+            <div className="mb-6 py-4 border-y border-white/10">
+              <p className="text-sm text-white/50 tracking-wider uppercase mb-1">
+                Data do Evento
+              </p>
+              <p className="font-display text-xl text-white">
+                18 de Julho de 2026
+              </p>
+              <p className="text-white/60 text-sm">
+                Sabado
+              </p>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/Espaço+Carbelle+São+José+dos+Pinhais"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-[#c9a959] text-[#c9a959] rounded-full"
+            >
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Ver no Mapa
+            </a>
+          </motion.div>
+
+          {/* Gallery - Second */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <VenueGalleryMobile />
+          </motion.div>
+        </div>
       </div>
     </section>
   );
