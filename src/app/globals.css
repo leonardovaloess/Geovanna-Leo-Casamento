@@ -1,26 +1,294 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-gold: #c9a959;
+  --color-gold-light: #e8d5a3;
+  --color-gold-dark: #a08339;
+  --color-cream: #f5f1eb;
+  --color-gray-warm: #6b6b6b;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-display: swap;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @font-face {
+    font-family: 'Montserrat';
+    font-display: swap;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #fafafa;
+    color: #1a1a1a;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Font classes */
+  .font-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-body {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* Elegant divider */
+  .elegant-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .elegant-divider::before,
+  .elegant-divider::after {
+    content: '';
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c9a959, transparent);
+  }
+
+  /* Button styles */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #a08339, #c9a959);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #c9a959, #e8d5a3);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 169, 89, 0.3);
+  }
+
+  .btn-outline-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #c9a959;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    border: 2px solid #c9a959;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-outline-gold:hover {
+    background: #c9a959;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* Hero overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+  }
+
+  /* Section padding */
+  .section-padding {
+    padding: 80px 20px;
+  }
+
+  /* Countdown number styling */
+  .countdown-number {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f1eb 100%);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    gap: 8px;
+  }
+
+  /* Location card */
+  .location-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Nav link underline effect */
+  .nav-link {
+    position: relative;
+    display: inline-block;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #c9a959;
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Heart icon animation */
+  .heart-beat {
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+
+  /* Gift card */
+  .gift-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gift-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(201, 169, 89, 0.15);
+  }
+
+  .gift-card-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    gap: 12px;
+  }
+
+  /* Category buttons */
+  .category-btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .category-btn-active {
+    background: #c9a959;
+    color: white;
+    box-shadow: 0 4px 15px rgba(201, 169, 89, 0.3);
+  }
+
+  .category-btn-inactive {
+    background: #f5f1eb;
+    color: #6b6b6b;
+  }
+
+  .category-btn-inactive:hover {
+    background: rgba(201, 169, 89, 0.15);
+  }
+
+  /* Info box */
+  .info-box {
+    background: #f5f1eb;
+    border-radius: 20px;
+    padding: 40px 24px;
+  }
+
+  /* PIX box */
+  .pix-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 24px;
+  }
+}
+
+@layer utilities {
+  /* Text sizes responsivos */
+  .text-hero-title {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    line-height: 1.1;
+  }
+
+  .text-section-title {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    line-height: 1.2;
+  }
+}
+
+/* Animations - fora do layer para funcionar globalmente */
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  70% { transform: scale(1); }
+}
+
+/* Scrollbar elegante */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f1eb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a959;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a08339;
 }
